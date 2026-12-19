@@ -21,6 +21,7 @@ env:
   REPO_BRANCH: v25.12.6
   FEEDS_CONF: feeds.conf.default
   CONFIG_FILE: mi4a.config
+  DEVICE: mi4a
   DIY_P1_SH: diy-part1.sh
   DIY_P2_SH: diy-part2-mi4a.sh
   UPLOAD_BIN_DIR: false
@@ -73,7 +74,10 @@ jobs:
 
     - name: Load custom configuration
       run: |
-        [ -e files ] && mv files openwrt/files
+        if [ -n "$DEVICE" ] && [ -n "$(ls -A "files/$DEVICE" 2>/dev/null)" ]; then
+          mkdir -p openwrt/files
+          cp -a "files/$DEVICE/." openwrt/files/
+        fi
         [ -e $CONFIG_FILE ] && mv $CONFIG_FILE openwrt/.config
         chmod +x $DIY_P2_SH
         cd openwrt
