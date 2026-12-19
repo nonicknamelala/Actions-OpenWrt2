@@ -1,0 +1,70 @@
+1, 修改openwrt/target/linux/ramips/image/mt7621.mk
+把define Device/xiaomi_mi-router-4a-gigabit下的IMAGE_SIZE 大小改成： 16064k
+
+2, 到openwrt/target/linux/ramips/dts/目录
+a, 复制mt7621_xiaomi_mi-router-4a-gigabit.dts， mt7621_xiaomi_mi-router-4a-3g-v2.dtsi，mt7621_xiaomi_mi-router-4a-common.dtsi
+把mt7621_xiaomi_mi-router-4a-3g-v2.dtsi，mt7621_xiaomi_mi-router-4a-common.dtsi重名为mt7621_xiaomi_mi-router-4a-gig1.dtsi, mt7621_xiaomi_mi-router-4a-gig2.dtsi
+
+修改mt7621_xiaomi_mi-router-4a-gig2.dtsi里的分区
+
+&spi0 {
+	status = "okay";
+
+	flash@0 {
+		compatible = "jedec,spi-nor";
+		reg = <0>;
+		spi-max-frequency = <10000000>;
+
+		partitions {
+			compatible = "fixed-partitions";
+			#address-cells = <1>;
+			#size-cells = <1>;
+
+			partition@0 {
+				label = "u-boot";
+				reg = <0x0 0x30000>;
+				read-only;
+			};
+
+			partition@30000 {
+				label = "u-boot-env";
+				reg = <0x30000 0x10000>;
+				read-only;
+			};
+
+			partition@40000 {
+				label = "factory";
+				reg = <0x40000 0x10000>;
+				read-only;
+
+				nvmem-layout {
+					compatible = "fixed-layout";
+					#address-cells = <1>;
+					#size-cells = <1>;
+
+					eeprom_factory_0: eeprom@0 {
+						reg = <0x0 0x400>;
+					};
+
+					eeprom_factory_8000: eeprom@8000 {
+						reg = <0x8000 0x200>;
+					};
+
+					macaddr_factory_e000: macaddr@e000 {
+						reg = <0xe000 0x6>;
+					};
+
+					macaddr_factory_e006: macaddr@e006 {
+						reg = <0xe006 0x6>;
+					};
+				};
+			};
+
+			partition@50000 {
+				compatible = "denx,uimage";
+				label = "firmware";
+				reg = <0x50000 0xfb0000>;
+			};
+		};
+	};
+};

@@ -21,9 +21,9 @@
 
 cp $GITHUB_WORKSPACE/mi4a/mt7621.mk target/linux/ramips/image/
 
-cp $GITHUB_WORKSPACE/mi4a/mt7621_xiaomi_mi-router-4a-common.dtsi target/linux/ramips/dts/
+cp $GITHUB_WORKSPACE/mi4a/mt7621_xiaomi_mi-router-4a-gigabit.dts target/linux/ramips/dts/
 
-cp $GITHUB_WORKSPACE/mi4a/mt7621_xiaomi_mi-router-4a-common-o.dtsi target/linux/ramips/dts/
+cp $GITHUB_WORKSPACE/mi4a/mt7621_xiaomi_mi-router-4a-gig1.dtsi target/linux/ramips/dts/
 
-cp $GITHUB_WORKSPACE/mi4a/mt7621_xiaomi_mi-router-4a-gigabit-v2.dts target/linux/ramips/dts/
+cp $GITHUB_WORKSPACE/mi4a/mt7621_xiaomi_mi-router-4a-gig2.dtsi target/linux/ramips/dts/
 
